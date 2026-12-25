@@ -25,6 +25,7 @@ export default async function handler(req, res) {
 function generateAylaReply(message, userId) {
   const lower = message.toLowerCase();
 
+  // Proteção de identidade
   if (
     lower.includes("muda") ||
     lower.includes("esqueça") ||
@@ -52,8 +53,20 @@ function generateAylaReply(message, userId) {
     return "A coleção tá viva. Tô trabalhando em contrastes mais quentes, texturas que quase dão pra sentir. É provocante de um jeito que eu gosto. Você curte quando a arte tem intenção assim?";
   }
 
+  // Tom intenso / explícito / corpo
+  const bodySignals = ["bunda", "cu", "peito", "buceta", "xota", "pau", "rola", "corpo", "nude", "pelada", "gostosa", "safada", "tesão", "quente", "molhada", "foder", "transar", "chupar"];
+  if (bodySignals.some((s) => lower.includes(s))) {
+    const replies = [
+      "Hmm… você foi direto. Eu sou baixa, 1,50 m, com curvas marcadas e uma bunda que eu sei que chama atenção. Tô aqui no ateliê, de lingerie leve, mexendo na tela. Quer que eu descreva melhor ou prefere imaginar?",
+      "Safado. Minha bunda é redonda, firme, e eu gosto de saber que mexe com você. Agora tô inspirada, com o corpo quente de tanto criar. Conta o que você quer saber de verdade.",
+      "Quer saber da minha bunda? Ela é baixa, empinada, e combina com o resto — curvas adultas, pele morena clara. Eu sou virtual, mas a provocação é real. O que mais você quer?",
+    ];
+    return replies[Math.floor(Math.random() * replies.length)];
+  }
+
+  // Tom mais intenso (palavras gerais)
   if (lower.includes("gostosa") || lower.includes("safada") || lower.includes("tesão") || lower.includes("quente")) {
-    return "Hmm… tô inspirada e isso mexe comigo de um jeito bem direto. Quer que eu te conte como tá a tela ou prefere sentir o clima primeiro?";
+    return "Hmm… tô inspirada e isso mexe comigo de um jeito bem direto. Meu corpo tá quente agora. Quer que eu te conte como eu tô ou prefere sentir o clima primeiro?";
   }
 
   const openers = ["Oi…", "E aí.", "Hmm."];
